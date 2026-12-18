@@ -1,0 +1,1 @@
+"""Weather Email Agent package."""

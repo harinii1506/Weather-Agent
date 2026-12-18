@@ -1,0 +1,39 @@
+WEATHER BRIEFING
+Location: {{ location_label }} ({{ latitude }}, {{ longitude }})
+Observed: {{ observed }} | Generated: {{ generated }} | Timezone: {{ timezone }}
+{% if fallback_notice %}{{ analysis_source }}: {{ fallback_notice }}
+{% endif %}
+
+{{ summary }}
+Automated outdoor screening: {{ outdoor.rating }} — {{ outdoor.explanation }}
+
+1. CURRENT CONDITIONS
+{% for label,value in current_rows %}{{ label }}: {{ value }}
+{% endfor %}
+2. TODAY
+{% for label,value in daily_rows %}{{ label }}: {{ value }}
+{% endfor %}
+3. NEXT 12 HOURS (local time)
+Time | Condition | Temp | Rain chance | Rain | Wind | Visibility
+{% for row in hourly_rows %}{{ row.time }} | {{ row.condition }} | {{ row.temp }} | {{ row.rain_chance }} | {{ row.rain }} | {{ row.wind }} | {{ row.visibility }}
+{% endfor %}
+4. TRAVEL GUIDANCE
+Summary: {{ guidance.summary }}
+Umbrella: {{ guidance.umbrella }}
+Car: {{ guidance.car }}
+Bike: {{ guidance.bike }}
+Recommended mode: {{ guidance.recommended_mode }}
+Clothing: {{ guidance.clothing }}
+Health: {{ guidance.health }}
+Best time to go out: {{ guidance.best_time_to_go_out }}
+
+5. PRECAUTIONS
+{% if precautions %}{% for item in precautions %}{{ loop.index }}. {{ item }}
+{% endfor %}{% else %}No additional forecast-driven precautions were identified.
+{% endif %}
+{% if additional_notes %}Additional Notes:
+{% for note in additional_notes %}- {{ note }}
+{% endfor %}{% endif %}
+Data source: Open-Meteo. Air quality source: Open-Meteo Air Quality.
+Guidance source: {{ analysis_source }}{% if model %} ({{ model }}){% endif %}.
+Forecast timestamps use {{ timezone }}. Automated message. Open-Meteo.com.
